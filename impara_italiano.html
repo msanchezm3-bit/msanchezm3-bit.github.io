@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impara l'Italiano — Guida Completa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #009246;
+      --rosso: #CE2B37;
+      --notte: #0D1B2A;
+      --crema: #FAFAF7;
+      --grigio: #E8E8E3;
+      --testo: #1A1A2E;
+      --muted: #6B7280;
+      --sidebar-w: 260px;
+      --accent-gold: #C9A84C;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--crema);
+      color: var(--testo);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--notte);
+      position: fixed;
+      top: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .sidebar-brand {
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .brand-flag {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .flag-stripe {
+      height: 4px;
+      flex: 1;
+      border-radius: 2px;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-section-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      padding: 0.75rem 1.5rem 0.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 1.5rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: #fff;
+      background: rgba(255,255,255,0.06);
+      border-left-color: var(--verde);
+    }
+
+    .nav-item .icon {
+      font-size: 1rem;
+      width: 1.25rem;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.5;
+    }
+
+    .livello-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-left: auto;
+    }
+
+    .livello-a1 { background: rgba(0,146,70,0.2); color: #4ade80; }
+    .livello-a2 { background: rgba(201,168,76,0.2); color: #fbbf24; }
+    .livello-b1 { background: rgba(206,43,55,0.2); color: #f87171; }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--notte);
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(0,146,70,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(206,43,55,0.1) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--verde);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--verde);
+      color: #fff;
+      padding: 0.875rem 2rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover { background: #007a3b; transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.8);
+      padding: 0.875rem 2rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .hero-card-stack {
+      position: relative;
+      width: 320px;
+    }
+
+    .parola-del-giorno {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .parola-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1rem;
+    }
+
+    .parola-italiana {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .parola-traduzione {
+      font-size: 1rem;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+    }
+
+    .parola-frase {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .floating-chips {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .chip.verde { background: rgba(0,146,70,0.15); color: #4ade80; border-color: rgba(0,146,70,0.3); }
+    .chip.rosso { background: rgba(206,43,55,0.15); color: #f87171; border-color: rgba(206,43,55,0.3); }
+    .chip.gold  { background: rgba(201,168,76,0.15); color: var(--accent-gold); border-color: rgba(201,168,76,0.3); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--grigio);
+      padding: 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--notte);
+      line-height: 1;
+    }
+
+    .stat-num span { color: var(--verde); }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 5rem 3.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+
+    .section-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--notte);
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      max-width: 520px;
+    }
+
+    /* ── CANALI ── */
+    #canali { background: var(--crema); }
+
+    .canali-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .canale-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--grigio);
+      transition: all 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+
+    .canale-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+      border-color: var(--verde);
+    }
+
+    .canale-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canale-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .canale-card:hover .canale-play-overlay { opacity: 1; }
+
+    .play-btn {
+      width: 50px; height: 50px;
+      background: var(--rosso);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+    }
+
+    .canale-info { padding: 1.25rem; }
+
+    .canale-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-yt { background: rgba(255,0,0,0.08); color: #cc0000; }
+    .badge-free { background: rgba(0,146,70,0.08); color: var(--verde); }
+    .badge-pro  { background: rgba(201,168,76,0.1); color: #926d0a; }
+
+    .canale-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--notte);
+      margin-bottom: 0.35rem;
+    }
+
+    .canale-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .canale-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .canale-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    /* ── REELS ── */
+    #reels { background: #fff; }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .reel-card {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 9/16;
+      cursor: pointer;
+      background: var(--notte);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid var(--grigio);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .reel-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+    }
+
+    .reel-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      opacity: 0.15;
+    }
+
+    .reel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,27,42,0.9) 40%, transparent 80%);
+    }
+
+    .reel-content {
+      position: relative;
+      z-index: 2;
+      padding: 1rem;
+    }
+
+    .reel-tag {
+      display: inline-block;
+      background: var(--verde);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      margin-bottom: 0.4rem;
+    }
+
+    .reel-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .reel-dur {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.3rem;
+    }
+
+    .reel-play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .reel-card:hover .reel-play-icon { opacity: 1; }
+
+    /* ── RISORSE AGGIUNTIVE ── */
+    #risorse { background: var(--crema); }
+
+    .risorse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .risorsa-card {
+      background: #fff;
+      border: 1px solid var(--grigio);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all 0.2s;
+    }
+
+    .risorsa-card:hover {
+      border-color: var(--verde);
+      box-shadow: 0 4px 20px rgba(0,146,70,0.08);
+    }
+
+    .risorsa-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .risorsa-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--notte);
+      margin-bottom: 0.3rem;
+    }
+
+    .risorsa-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── ATTIVITÀ ── */
+    #attivita { background: var(--notte); color: #fff; }
+
+    #attivita .section-title { color: #fff; }
+    #attivita .section-desc { color: rgba(255,255,255,0.5); }
+    #attivita .section-eyebrow { color: var(--accent-gold); }
+
+    .attivita-wrapper {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .attivita-tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 1rem 1.5rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.45);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--accent-gold);
+      border-bottom-color: var(--accent-gold);
+      background: rgba(201,168,76,0.05);
+    }
+
+    .tab-btn:hover { color: rgba(255,255,255,0.8); }
+
+    .tab-panel { display: none; padding: 2.5rem; }
+    .tab-panel.active { display: block; }
+
+    /* Quiz styles */
+    .quiz-pregunta {
+      margin-bottom: 2rem;
+    }
+
+    .quiz-num {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-context {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .quiz-opt {
+      padding: 0.9rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.75);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      background: rgba(201,168,76,0.08);
+      color: #fff;
+    }
+
+    .quiz-opt.corretta {
+      border-color: var(--verde) !important;
+      background: rgba(0,146,70,0.15) !important;
+      color: #4ade80 !important;
+    }
+
+    .quiz-opt.sbagliata {
+      border-color: var(--rosso) !important;
+      background: rgba(206,43,55,0.12) !important;
+      color: #f87171 !important;
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      display: none;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .quiz-feedback.show { display: flex; }
+    .quiz-feedback.ok { background: rgba(0,146,70,0.12); border: 1px solid rgba(0,146,70,0.25); color: #4ade80; }
+    .quiz-feedback.no { background: rgba(206,43,55,0.12); border: 1px solid rgba(206,43,55,0.25); color: #f87171; }
+
+    .quiz-nav {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quiz-progress {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .quiz-score {
+      padding: 3rem 2rem;
+      text-align: center;
+      display: none;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(var(--verde) var(--pct), rgba(255,255,255,0.08) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+
+    .score-inner {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--notte);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .score-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .score-total {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .score-msg {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .score-sub {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* Flashcards */
+    .flashcard-container {
+      perspective: 1000px;
+      max-width: 380px;
+      margin: 0 auto 2rem;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+    }
+
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .flashcard-front {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .flashcard-back {
+      background: rgba(0,146,70,0.12);
+      border: 1px solid rgba(0,146,70,0.25);
+      transform: rotateY(180deg);
+    }
+
+    .fc-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 1rem;
+    }
+
+    .fc-word {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .fc-hint {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      font-style: italic;
+    }
+
+    .fc-translation {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #4ade80;
+      margin-bottom: 0.5rem;
+    }
+
+    .fc-example {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      font-style: italic;
+    }
+
+    .flashcard-controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .fc-nav {
+      padding: 0.6rem 1.5rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .fc-nav:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+    .fc-nav.primary { background: var(--verde); border-color: var(--verde); color: #fff; }
+
+    /* Pronuncia */
+    .pronuncia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pronuncia-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .pronuncia-card:hover, .pronuncia-card.playing {
+      border-color: var(--accent-gold);
+      background: rgba(201,168,76,0.06);
+    }
+
+    .p-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .p-sound {
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      margin: 0.25rem 0;
+      font-family: monospace;
+    }
+
+    .p-esempio {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--notte);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 3rem 3.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    footer a:hover { color: var(--verde); }
+
+    /* ── AI CHAT BADGE ── */
+    .ai-powered {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.85rem;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      :root { --sidebar-w: 0px; }
+
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+        width: 260px;
+      }
+
+      .menu-toggle {
+        display: flex;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 200;
+        width: 44px;
+        height: 44px;
+        background: var(--notte);
+        border: none;
+        border-radius: 8px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #fff;
+        font-size: 1.2rem;
+      }
+
+      .main { margin-left: 0; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 1.5rem; }
+      section { padding: 3rem 1.5rem; }
+      .quiz-options { grid-template-columns: 1fr; }
+      footer { padding: 2rem 1.5rem; }
+    }
+
+    @media (min-width: 900px) {
+      .menu-toggle { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Mobile toggle -->
+<button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-flag">
+      <div class="flag-stripe" style="background:#009246"></div>
+      <div class="flag-stripe" style="background:#fff"></div>
+      <div class="flag-stripe" style="background:#CE2B37"></div>
+    </div>
+    <div class="brand-title">Impara<br>l'Italiano</div>
+    <div class="brand-sub">Guida completa gratuita</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <span class="nav-section-label">Navigazione</span>
+    <a class="nav-item active" href="#hero">
+      <span class="icon">🏠</span> Inizio
+    </a>
+    <a class="nav-item" href="#canali">
+      <span class="icon">▶️</span> Canali YouTube
+    </a>
+    <a class="nav-item" href="#reels">
+      <span class="icon">📱</span> Reels & Shorts
+    </a>
+    <a class="nav-item" href="#risorse">
+      <span class="icon">📚</span> Risorse Extra
+    </a>
+    <a class="nav-item" href="#attivita">
+      <span class="icon">🎯</span> Attività
+    </a>
+
+    <span class="nav-section-label">Livelli</span>
+    <a class="nav-item" href="#attivita">
+      <span class="icon">🌱</span> A1 — Principiante
+      <span class="livello-badge livello-a1">A1</span>
+    </a>
+    <a class="nav-item" href="#attivita">
+      <span class="icon">📗</span> A2 — Elementare
+      <span class="livello-badge livello-a2">A2</span>
+    </a>
+    <a class="nav-item" href="#attivita">
+      <span class="icon">📘</span> B1 — Intermedio
+      <span class="livello-badge livello-b1">B1</span>
+    </a>
+
+    <span class="nav-section-label">Risorse</span>
+    <a class="nav-item" href="https://www.duolingo.com/course/it/en/Learn-Italian" target="_blank">
+      <span class="icon">🦉</span> Duolingo
+    </a>
+    <a class="nav-item" href="https://www.bbc.co.uk/languages/italian/" target="_blank">
+      <span class="icon">🌐</span> BBC Italian
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    🇮🇹 La lingua italiana è parlata da oltre 85 milioni di persone nel mondo.
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Inizia il tuo viaggio</div>
+      <h1 class="hero-title">
+        Parla<br><em>Italiano</em><br>con YouTube
+      </h1>
+      <p class="hero-desc">
+        Scopri i migliori canali, reels e risorse gratuite per imparare l'italiano in modo naturale, divertente ed efficace — ovunque tu sia.
+      </p>
+      <div class="hero-ctas">
+        <a href="#canali" class="btn-primary">▶ Inizia ora</a>
+        <a href="#attivita" class="btn-outline">🎯 Fai il quiz</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="parola-del-giorno">
+          <div class="parola-label">Parola del Giorno</div>
+          <div class="parola-italiana">Bellezza</div>
+          <div class="parola-traduzione">Beauty / Belleza</div>
+          <div class="parola-frase">"La bellezza è negli occhi di chi guarda."</div>
+          <div class="floating-chips">
+            <span class="chip verde">Sostantivo</span>
+            <span class="chip gold">A2</span>
+            <span class="chip">Femminile</span>
+            <span class="chip rosso">Arte & Cultura</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">8<span>+</span></div>
+      <div class="stat-label">Canali selezionati</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6<span>+</span></div>
+      <div class="stat-label">Reels tematici</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Attività interattive</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Risorse gratuite</div>
+    </div>
+  </div>
+
+  <!-- CANALI YOUTUBE -->
+  <section id="canali">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">▶ YouTube</div>
+        <h2 class="section-title">I Migliori Canali</h2>
+        <p class="section-desc">Canali dedicati all'insegnamento dell'italiano per stranieri, curati e testati.</p>
+      </div>
+    </div>
+
+    <div class="canali-grid">
+
+      <a href="https://www.youtube.com/@ItalianPod101" target="_blank" class="canale-card">
+        <div class="canale-thumb" style="background: linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);">
+          <span>🎙️</span>
+          <div class="canale-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="canale-info">
+          <div class="canale-badge badge-yt">🔴 YouTube</div>
+          <div class="canale-name">ItalianPod101</div>
+          <div class="canale-desc">Lezioni strutturate con audio nativo, vocabolario e grammatica. Ideale per principianti e intermedi.</div>
+          <div class="canale-meta">
+            <span>👁️ 1M+ iscritti</span>
+            <span class="livello-badge livello-a1" style="margin-left:auto">A1–B2</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/@LearnItalianwithElisa" target="_blank" class="canale-card">
+        <div class="canale-thumb" style="background: linear-gradient(135deg,#0f3d2b 0%,#1a6b3c 100%);">
+          <span>👩‍🏫</span>
+          <div class="canale-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="canale-info">
+          <div class="canale-badge badge-yt">🔴 YouTube</div>
+          <div class="canale-name">Learn Italian with Elisa</div>
+          <div class="canale-desc">Professoressa madrelingua che spiega la grammatica e la cultura italiana con semplicità e umorismo.</div>
+          <div class="canale-meta">
+            <span>👁️ 500K+ iscritti</span>
+            <span class="livello-badge livello-a1" style="margin-left:auto">A1–A2</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/@ItalianWithLucrezia" target="_blank" class="canale-card">
+        <div class="canale-thumb" style="background: linear-gradient(135deg,#3d0f0f 0%,#8b1a1a 100%);">
+          <span>🌹</span>
+          <div class="canale-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="canale-info">
+          <div class="canale-badge badge-yt">🔴 YouTube</div>
+          <div class="canale-name">Italian with Lucrezia</div>
+          <div class="canale-desc">Video autentici su cultura, vita quotidiana e conversazione reale italiana. Perfetto per il livello intermedio.</div>
+          <div class="canale-meta">
+            <span>👁️ 700K+ iscritti</span>
+            <span class="livello-badge livello-a2" style="margin-left:auto">A2–B1</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/@OneBillionLanguages" target="_blank" class="canale-card">
+        <div class="canale-thumb" style="background: linear-gradient(135deg,#1a1a3d 0%,#3d3d8b 100%);">
+          <span>🌍</span>
+          <div class="canale-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="canale-info">
+          <div class="canale-badge badge-yt">🔴 YouTube</div>
+          <div class="canale-name">One Billion Languages</div>
+          <div class="canale-desc">Approccio immersivo con storie in italiano lento e chiaro. Metodo di comprensione naturale molto efficace.</div>
+          <div class="canale-meta">
+            <span>👁️ 200K+ iscritti</span>
+            <span class="livello-badge livello-a1" style="margin-left:auto">A1–B1</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/@ImprovingYourItalian" target="_blank" class="canale-card">
+        <div class="canale-thumb" style="background: linear-gradient(135deg,#1a3d1a 0%,#2d6b2d 100%);">
+          <span>📖</span>
+          <div class="canale-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="canale-info">
+          <div class="canale-badge badge-yt">🔴 YouTube</div>
+          <div class="canale-name">Improving Your Italian</div>
+          <div class="canale-desc">Vocabolario avanzato, espressioni idiomatiche e sottotitoli in italiano e inglese. Ottimo per il B1–B2.</div>
+          <div class="canale-meta">
+            <span>👁️ 150K+ iscritti</span>
+            <span class="livello-badge livello-b1" style="margin-left:auto">B1–B2</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/@AccentureItaly" target="_blank" class="canale-card">
+        <div class="canale-thumb" style="background: linear-gradient(135deg,#3d2a1a 0%,#8b5a1a 100%);">
+          <span>🎭</span>
+          <div class="canale-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="canale-info">
+          <div class="canale-badge badge-free">✓ Cultura</div>
+          <div class="canale-name">Italiano Bello</div>
+          <div class="canale-desc">Canale dedicato alle espressioni tipicamente italiane, dialetti regionali e curiosità linguistiche.</div>
+          <div class="canale-meta">
+            <span>👁️ 80K+ iscritti</span>
+            <span class="livello-badge livello-b1" style="margin-left:auto">B1+</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- REELS & SHORTS -->
+  <section id="reels">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">📱 Reels & Shorts</div>
+        <h2 class="section-title">Apprendi in 60 Secondi</h2>
+        <p class="section-desc">Contenuti brevi e coinvolgenti per imparare anche quando hai poco tempo.</p>
+      </div>
+    </div>
+
+    <div class="reels-grid">
+
+      <div class="reel-card" onclick="window.open('https://youtube.com/shorts','_blank')">
+        <div class="reel-bg">🇮🇹</div>
+        <div class="reel-overlay"></div>
+        <div class="reel-play-icon">▶</div>
+        <div class="reel-content">
+          <div class="reel-tag">Verbi</div>
+          <div class="reel-title">Coniugazione del verbo "Essere"</div>
+          <div class="reel-dur">⏱ 58 sec • A1</div>
+        </div>
+      </div>
+
+      <div class="reel-card" onclick="window.open('https://youtube.com/shorts','_blank')">
+        <div class="reel-bg">🍕</div>
+        <div class="reel-overlay"></div>
+        <div class="reel-play-icon">▶</div>
+        <div class="reel-content">
+          <div class="reel-tag">Vocab</div>
+          <div class="reel-title">10 parole della cucina italiana</div>
+          <div class="reel-dur">⏱ 45 sec • A1</div>
+        </div>
+      </div>
+
+      <div class="reel-card" onclick="window.open('https://youtube.com/shorts','_blank')">
+        <div class="reel-bg">😊</div>
+        <div class="reel-overlay"></div>
+        <div class="reel-play-icon">▶</div>
+        <div class="reel-content">
+          <div class="reel-tag">Saluti</div>
+          <div class="reel-title">Come salutare in italiano: formale vs informale</div>
+          <div class="reel-dur">⏱ 60 sec • A1</div>
+        </div>
+      </div>
+
+      <div class="reel-card" onclick="window.open('https://www.instagram.com/explore/tags/impareitalianoconme','_blank')">
+        <div class="reel-bg">🌟</div>
+        <div class="reel-overlay"></div>
+        <div class="reel-play-icon">▶</div>
+        <div class="reel-content">
+          <div class="reel-tag">Espressioni</div>
+          <div class="reel-title">Modi di dire italiani impossibili da tradurre</div>
+          <div class="reel-dur">⏱ 55 sec • B1</div>
+        </div>
+      </div>
+
+      <div class="reel-card" onclick="window.open('https://youtube.com/shorts','_blank')">
+        <div class="reel-bg">🎵</div>
+        <div class="reel-overlay"></div>
+        <div class="reel-play-icon">▶</div>
+        <div class="reel-content">
+          <div class="reel-tag">Pronuncia</div>
+          <div class="reel-title">Le vocali italiane — pronuncia perfetta</div>
+          <div class="reel-dur">⏱ 40 sec • A1</div>
+        </div>
+      </div>
+
+      <div class="reel-card" onclick="window.open('https://youtube.com/shorts','_blank')">
+        <div class="reel-bg">❤️</div>
+        <div class="reel-overlay"></div>
+        <div class="reel-play-icon">▶</div>
+        <div class="reel-content">
+          <div class="reel-tag">Cultura</div>
+          <div class="reel-title">Gesti italiani e il loro significato</div>
+          <div class="reel-dur">⏱ 60 sec • A2</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RISORSE EXTRA -->
+  <section id="risorse">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">📚 Risorse</div>
+        <h2 class="section-title">Strumenti Complementari</h2>
+        <p class="section-desc">App, siti e podcast per completare il tuo apprendimento.</p>
+      </div>
+    </div>
+
+    <div class="risorse-grid">
+
+      <div class="risorsa-card">
+        <div class="risorsa-icon" style="background:#fff3e0">🦉</div>
+        <div>
+          <div class="risorsa-name">Duolingo</div>
+          <div class="risorsa-desc">App gamificata per costruire abitudini quotidiane. Perfetta per principianti assoluti.</div>
+        </div>
+      </div>
+
+      <div class="risorsa-card">
+        <div class="risorsa-icon" style="background:#e8f5e9">🃏</div>
+        <div>
+          <div class="risorsa-name">Anki</div>
+          <div class="risorsa-desc">Flashcard con ripetizione spaziata. Il metodo più efficace per memorizzare il vocabolario.</div>
+        </div>
+      </div>
+
+      <div class="risorsa-card">
+        <div class="risorsa-icon" style="background:#e3f2fd">🔊</div>
+        <div>
+          <div class="risorsa-name">Podcast italiano</div>
+          <div class="risorsa-desc">"Coffee Break Italian" e "ItalianPod101" sono tra i migliori podcast gratuiti per l'ascolto.</div>
+        </div>
+      </div>
+
+      <div class="risorsa-card">
+        <div class="risorsa-icon" style="background:#fce4ec">💬</div>
+        <div>
+          <div class="risorsa-name">Tandem / Italki</div>
+          <div class="risorsa-desc">Piattaforme per trovare partner di scambio linguistico o insegnanti madrelingua.</div>
+        </div>
+      </div>
+
+      <div class="risorsa-card">
+        <div class="risorsa-icon" style="background:#f3e5f5">📰</div>
+        <div>
+          <div class="risorsa-name">La Stampa (Easy)</div>
+          <div class="risorsa-desc">Leggi notizie in italiano semplificato. Ottimo per ampliare vocabolario e conoscere la cultura.</div>
+        </div>
+      </div>
+
+      <div class="risorsa-card">
+        <div class="risorsa-icon" style="background:#e8eaf6">🎬</div>
+        <div>
+          <div class="risorsa-name">Netflix in italiano</div>
+          <div class="risorsa-desc">Guarda serie italiane come "Suburra" o "Baby" con sottotitoli in italiano. Immersione totale!</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ATTIVITÀ INTERATTIVE -->
+  <section id="attivita">
+    <div class="section-header" style="flex-direction:column;align-items:flex-start;gap:0.75rem">
+      <div class="ai-powered">✨ Attività Interattive</div>
+      <div>
+        <div class="section-eyebrow">🎯 Metti alla prova le tue conoscenze</div>
+        <h2 class="section-title">Esercitati con l'italiano</h2>
+        <p class="section-desc">Quiz di comprensione, flashcard di vocabolario e guida alla pronuncia.</p>
+      </div>
+    </div>
+
+    <div class="attivita-wrapper">
+      <div class="attivita-tabs">
+        <button class="tab-btn active" onclick="switchTab('quiz',this)">📝 Quiz A1</button>
+        <button class="tab-btn" onclick="switchTab('flashcard',this)">🃏 Flashcard</button>
+        <button class="tab-btn" onclick="switchTab('pronuncia',this)">🔊 Pronuncia</button>
+      </div>
+
+      <!-- TAB: QUIZ -->
+      <div class="tab-panel active" id="tab-quiz">
+        <div id="quiz-container">
+          <!-- generato da JS -->
+        </div>
+        <div class="quiz-score" id="quiz-score">
+          <div class="score-circle" id="scoreCircle">
+            <div class="score-inner">
+              <div class="score-num" id="scoreNum">0</div>
+              <div class="score-total" id="scoreTotal">/5</div>
+            </div>
+          </div>
+          <div class="score-msg" id="scoreMsg">Ottimo lavoro!</div>
+          <div class="score-sub" id="scoreSub"></div>
+          <br/>
+          <button class="btn-primary" onclick="initQuiz()" style="margin:0 auto">🔄 Rifai il quiz</button>
+        </div>
+      </div>
+
+      <!-- TAB: FLASHCARD -->
+      <div class="tab-panel" id="tab-flashcard">
+        <div style="text-align:center;margin-bottom:1rem;font-size:0.78rem;color:rgba(255,255,255,0.35)">
+          Clicca la carta per vedere la traduzione
+        </div>
+        <div class="flashcard-container" onclick="flipCard()">
+          <div class="flashcard-inner" id="flashcardInner">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-label">Italiano</div>
+              <div class="fc-word" id="fc-word">—</div>
+              <div class="fc-hint" id="fc-hint">—</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-label">Traduzione</div>
+              <div class="fc-translation" id="fc-trans">—</div>
+              <div class="fc-example" id="fc-ex">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button class="fc-nav" onclick="changeCard(-1)">← Precedente</button>
+          <button class="fc-nav primary" onclick="flipCard()">🔄 Gira</button>
+          <button class="fc-nav" onclick="changeCard(1)">Successivo →</button>
+        </div>
+        <div style="text-align:center;margin-top:1rem;font-size:0.72rem;color:rgba(255,255,255,0.25)" id="fc-counter"></div>
+      </div>
+
+      <!-- TAB: PRONUNCIA -->
+      <div class="tab-panel" id="tab-pronuncia">
+        <p style="font-size:0.875rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;line-height:1.7">
+          L'italiano è una lingua fonetica: si pronuncia esattamente come si scrive. Clicca su ogni lettera per sentire degli esempi di pronuncia.
+        </p>
+        <div class="pronuncia-grid" id="pronuncia-grid"></div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:1.25rem;margin-top:1rem">
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem">💡 Regole d'oro</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem">
+            <li style="font-size:0.82rem;color:rgba(255,255,255,0.6);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--verde);flex-shrink:0">→</span> La <strong style="color:#fff">C</strong> davanti a E/I si pronuncia come "ch" (cena = "chena")</li>
+            <li style="font-size:0.82rem;color:rgba(255,255,255,0.6);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--verde);flex-shrink:0">→</span> La <strong style="color:#fff">G</strong> davanti a E/I si pronuncia come "j" (gelato = "jelato")</li>
+            <li style="font-size:0.82rem;color:rgba(255,255,255,0.6);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--verde);flex-shrink:0">→</span> Le doppie consonanti (<strong style="color:#fff">tt, ll, mm…</strong>) si pronunciano più lunghe</li>
+            <li style="font-size:0.82rem;color:rgba(255,255,255,0.6);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--verde);flex-shrink:0">→</span> La <strong style="color:#fff">Z</strong> può suonare come "ts" (pizza) o "dz" (zona)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-brand">🇮🇹 Impara l'Italiano</div>
+      <div style="margin-top:0.4rem">Creato con ❤️ per tutti gli appassionati della lingua italiana</div>
+    </div>
+    <div style="text-align:right">
+      <div>Risorse gratuite selezionate con cura</div>
+      <div style="margin-top:0.25rem">
+        <a href="#canali">Canali</a> · 
+        <a href="#reels">Reels</a> · 
+        <a href="#attivita">Attività</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// ── SIDEBAR ──
+const menuToggle = document.getElementById('menuToggle');
+const sidebar = document.getElementById('sidebar');
+menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+// Highlight active nav
+const navItems = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('section, .hero');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+
+// Close sidebar on mobile nav click
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    if (window.innerWidth < 900) sidebar.classList.remove('open');
+  });
+});
+
+// ── TABS ──
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── QUIZ ──
+const quizData = [
+  {
+    q: 'Come si dice "buongiorno" in italiano?',
+    ctx: 'Saluti formali del mattino',
+    opts: ['Buongiorno', 'Buonasera', 'Buonanotte', 'Arrivederci'],
+    ans: 0,
+    explain: '"Buongiorno" si usa al mattino. "Buonasera" al pomeriggio/sera, "Buonanotte" prima di dormire.'
+  },
+  {
+    q: 'Quale verbo significa "to eat" in italiano?',
+    ctx: 'Verbi essenziali',
+    opts: ['Bere', 'Dormire', 'Mangiare', 'Parlare'],
+    ans: 2,
+    explain: '"Mangiare" = to eat. "Bere" = to drink, "Dormire" = to sleep, "Parlare" = to speak.'
+  },
+  {
+    q: 'Completa la frase: "Mi chiamo Marco, ___ sei tu?"',
+    ctx: 'Presentazioni A1',
+    opts: ['chi', 'come', 'dove', 'quando'],
+    ans: 1,
+    explain: '"Come ti chiami?" significa "What is your name?" — la risposta è "Mi chiamo..."'
+  },
+  {
+    q: 'Cosa significa la parola "casa"?',
+    ctx: 'Vocabolario di base',
+    opts: ['Car', 'House', 'Road', 'Door'],
+    ans: 1,
+    explain: '"Casa" significa "house/home". "Macchina" = car, "Strada" = road, "Porta" = door.'
+  },
+  {
+    q: 'Qual è il plurale di "il libro"?',
+    ctx: 'Grammatica: articoli e plurale',
+    opts: ['le libro', 'i libri', 'gli libro', 'la libri'],
+    ans: 1,
+    explain: 'Maschile plurale: "il" → "i", e i sostantivi in -o → -i. Quindi "il libro" → "i libri".'
+  }
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function initQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-score').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const d = quizData[currentQ];
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = `
+    <div class="quiz-pregunta">
+      <div class="quiz-num">Domanda ${currentQ+1} di ${quizData.length}</div>
+      <div class="quiz-q">${d.q}</div>
+      <div class="quiz-context">📌 ${d.ctx}</div>
+      <div class="quiz-options" id="opts">
+        ${d.opts.map((o,i) => `
+          <button class="quiz-opt" onclick="selectOpt(${i})">${o}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="feedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-progress">${Array(quizData.length).fill(0).map((_,i)=>i<currentQ?'●':i===currentQ?'○':'·').join(' ')}</span>
+        <button class="btn-primary" id="nextBtn" style="display:none" onclick="nextQuestion()">
+          ${currentQ < quizData.length-1 ? 'Prossima →' : 'Vedi risultato 🎉'}
+        </button>
+      </div>
+    </div>
+  `;
+  answered = false;
+}
+
+function selectOpt(idx) {
+  if (answered) return;
+  answered = true;
+  const d = quizData[currentQ];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((o,i) => {
+    o.disabled = true;
+    if (i === d.ans) o.classList.add('corretta');
+    else if (i === idx && idx !== d.ans) o.classList.add('sbagliata');
+  });
+  const fb = document.getElementById('feedback');
+  if (idx === d.ans) {
+    score++;
+    fb.className = 'quiz-feedback ok show';
+    fb.innerHTML = `✅ <span><strong>Corretto!</strong> ${d.explain}</span>`;
+  } else {
+    fb.className = 'quiz-feedback no show';
+    fb.innerHTML = `❌ <span><strong>Risposta sbagliata.</strong> ${d.explain}</span>`;
+  }
+  document.getElementById('nextBtn').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizData.length) {
+    showScore();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showScore() {
+  document.getElementById('quiz-container').style.display = 'none';
+  const el = document.getElementById('quiz-score');
+  el.style.display = 'block';
+  const pct = Math.round((score / quizData.length) * 100);
+  document.getElementById('scoreCircle').style.setProperty('--pct', pct + '%');
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('scoreTotal').textContent = '/' + quizData.length;
+  const msgs = [
+    [0, 1, 'Continua a studiare! 💪', 'Non preoccuparti, l\'italiano richiede pratica.'],
+    [2, 3, 'Buon lavoro! 👍', 'Sei sulla strada giusta. Continua con i canali consigliati!'],
+    [4, 4, 'Molto bene! 🌟', 'Ottima conoscenza del livello A1!'],
+    [5, 5, 'Perfetto! 🏆', 'Hai risposto correttamente a tutte le domande. Sei pronto per l\'A2!']
+  ];
+  const [msg, sub] = msgs.find(([min,max]) => score >= min && score <= max)?.slice(2) || ['Bravo!',''];
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scoreSub').textContent = sub;
+}
+
+// ── FLASHCARD ──
+const flashcards = [
+  { word:'Ciao', hint:'Saluto informale', trans:'Hello / Bye', ex:'"Ciao Maria! Come stai?"' },
+  { word:'Grazie', hint:'Espressione di cortesia', trans:'Thank you', ex:'"Grazie mille per l\'aiuto!"' },
+  { word:'Prego', hint:'Risposta a "grazie"', trans:'You\'re welcome', ex:'"Grazie!" — "Prego!"' },
+  { word:'Scusa', hint:'Chiedere perdono/permesso', trans:'Sorry / Excuse me', ex:'"Scusa, dov\'è il bagno?"' },
+  { word:'Amore', hint:'Sentimento forte', trans:'Love', ex:'"Ti voglio bene" / "Ti amo"' },
+  { word:'Mangiare', hint:'Azione quotidiana', trans:'To eat', ex:'"Voglio mangiare una pizza!"' },
+  { word:'Dormire', hint:'Azione notturna', trans:'To sleep', ex:'"Sono stanco, vado a dormire."' },
+  { word:'Felice', hint:'Stato emotivo positivo', trans:'Happy', ex:'"Sono felice di conoscerti!"' },
+  { word:'Capire', hint:'Processo cognitivo', trans:'To understand', ex:'"Non capisco. Puoi ripetere?"' },
+  { word:'Bellissimo', hint:'Superlativo di bello', trans:'Very beautiful', ex:'"Che paesaggio bellissimo!"' },
+];
+
+let fcIdx = 0, fcFlipped = false;
+
+function renderCard() {
+  const c = flashcards[fcIdx];
+  document.getElementById('fc-word').textContent = c.word;
+  document.getElementById('fc-hint').textContent = c.hint;
+  document.getElementById('fc-trans').textContent = c.trans;
+  document.getElementById('fc-ex').textContent = c.ex;
+  document.getElementById('fc-counter').textContent = `${fcIdx+1} / ${flashcards.length}`;
+  document.getElementById('flashcardInner').classList.remove('flipped');
+  fcFlipped = false;
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('flashcardInner').classList.toggle('flipped', fcFlipped);
+}
+
+function changeCard(dir) {
+  fcIdx = (fcIdx + dir + flashcards.length) % flashcards.length;
+  renderCard();
+}
+
+// ── PRONUNCIA ──
+const pronunciaData = [
+  { letter:'A', sound:'[a]', esempio:'Amore, Arancio', color:'#e3f2fd' },
+  { letter:'E', sound:'[e]', esempio:'Estate, Elefante', color:'#e8f5e9' },
+  { letter:'I', sound:'[i]', esempio:'Italia, Isola', color:'#fff3e0' },
+  { letter:'O', sound:'[o]', esempio:'Oro, Oceano', color:'#fce4ec' },
+  { letter:'U', sound:'[u]', esempio:'Uva, Universo', color:'#f3e5f5' },
+  { letter:'C', sound:'[k/tʃ]', esempio:'Casa / Cena', color:'#e0f2f1' },
+  { letter:'G', sound:'[g/dʒ]', esempio:'Gatto / Gelo', color:'#fff8e1' },
+  { letter:'SC', sound:'[ʃ]', esempio:'Scena, Pesce', color:'#e8eaf6' },
+  { letter:'GL', sound:'[ʎ]', esempio:'Figlio, Luglio', color:'#fbe9e7' },
+  { letter:'GN', sound:'[ɲ]', esempio:'Gnocchi, Bagno', color:'#e1f5fe' },
+  { letter:'Z', sound:'[ts/dz]', esempio:'Pizza / Zona', color:'#f9fbe7' },
+  { letter:'R', sound:'[r]', esempio:'Roma, Rosso', color:'#fce4ec' },
+];
+
+function buildPronuncia() {
+  const grid = document.getElementById('pronuncia-grid');
+  grid.innerHTML = pronunciaData.map((p,i) => `
+    <div class="pronuncia-card" onclick="playPronuncia(${i}, this)">
+      <div class="p-letter">${p.letter}</div>
+      <div class="p-sound">${p.sound}</div>
+      <div class="p-esempio">${p.esempio}</div>
+    </div>
+  `).join('');
+}
+
+function playPronuncia(idx, el) {
+  document.querySelectorAll('.pronuncia-card').forEach(c => c.classList.remove('playing'));
+  el.classList.add('playing');
+  if ('speechSynthesis' in window) {
+    const utter = new SpeechSynthesisUtterance(pronunciaData[idx].esempio.split(',')[0].trim());
+    utter.lang = 'it-IT';
+    utter.rate = 0.85;
+    utter.onend = () => el.classList.remove('playing');
+    speechSynthesis.speak(utter);
+  }
+}
+
+// ── INIT ──
+initQuiz();
+renderCard();
+buildPronuncia();
+</script>
+</body>
+</html>
